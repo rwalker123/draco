@@ -10,7 +10,7 @@ export const ExternalCourseSearchResultSchema = z
     city: z.string().nullable(),
     state: z.string().nullable(),
     country: z.string().nullable(),
-    numberOfHoles: z.number().int(),
+    numberOfHoles: z.number().int().nullable(),
     courseId: z.string().optional(),
   })
   .openapi({

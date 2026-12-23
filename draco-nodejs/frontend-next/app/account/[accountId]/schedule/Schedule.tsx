@@ -152,10 +152,12 @@ const Schedule: React.FC<ScheduleProps> = ({ accountId }) => {
     navigate,
     isNavigating,
     filteredGames,
+    calendarGames,
   } = useScheduleFilters({
     games,
     filterDate,
     setFilterDate,
+    period: { startDate, endDate },
   });
 
   const leagueTeams = filterLeagueSeasonId
@@ -390,6 +392,7 @@ const Schedule: React.FC<ScheduleProps> = ({ accountId }) => {
         </>
       }
       filteredGames={filteredGames}
+      calendarGames={calendarGames}
       teams={teams}
       locations={locations}
       leagues={leagues}

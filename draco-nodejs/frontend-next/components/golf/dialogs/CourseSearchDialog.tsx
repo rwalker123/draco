@@ -23,6 +23,7 @@ import {
 import { Search as SearchIcon, Close as CloseIcon } from '@mui/icons-material';
 import type { ExternalCourseSearchResultType } from '@draco/shared-schemas';
 import { useExternalCourseSearch } from '../../../hooks/useExternalCourseSearch';
+import { formatCourseSearchSummary } from '../../../utils/golfCourseFormatters';
 import { useGolfCourses } from '../../../hooks/useGolfCourses';
 
 interface CourseSearchDialogProps {
@@ -210,10 +211,7 @@ export const CourseSearchDialog: React.FC<CourseSearchDialogProps> = ({
                       }
                       secondary={
                         <Typography variant="body2" color="text.secondary">
-                          {[course.city, course.state, course.country].filter(Boolean).join(', ') ||
-                            'Location not available'}
-                          {' · '}
-                          {course.numberOfHoles} holes
+                          {formatCourseSearchSummary(course)}
                         </Typography>
                       }
                     />

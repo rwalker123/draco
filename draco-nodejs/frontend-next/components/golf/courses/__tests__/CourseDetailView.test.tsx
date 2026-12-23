@@ -127,17 +127,15 @@ describe('CourseDetailView', () => {
 
   describe('save behavior', () => {
     it('calls onSave with correct data when save button is clicked after field change', async () => {
-      const user = userEvent.setup();
       const onSave = vi.fn().mockResolvedValue(undefined);
       const course = createMockCourse();
 
       render(<CourseDetailView course={course} editMode={true} onSave={onSave} />);
 
       const courseNameInput = screen.getByDisplayValue('Test Golf Course');
-      await user.clear(courseNameInput);
-      await user.type(courseNameInput, 'Updated Course');
+      fireEvent.change(courseNameInput, { target: { value: 'Updated Course' } });
 
-      await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
 
       await waitFor(() => {
         expect(onSave).toHaveBeenCalledTimes(1);
@@ -148,10 +146,9 @@ describe('CourseDetailView', () => {
           name: 'Updated Course',
         }),
       );
-    }, 15000);
+    });
 
     it('save button shows saving state while onSave is in progress', async () => {
-      const user = userEvent.setup();
       let resolvePromise: () => void;
       const onSave = vi.fn(
         () =>
@@ -164,10 +161,9 @@ describe('CourseDetailView', () => {
       render(<CourseDetailView course={course} editMode={true} onSave={onSave} />);
 
       const courseNameInput = screen.getByDisplayValue('Test Golf Course');
-      await user.clear(courseNameInput);
-      await user.type(courseNameInput, 'Saving Course');
+      fireEvent.change(courseNameInput, { target: { value: 'Saving Course' } });
 
-      await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
 
       await waitFor(() => {
         expect(screen.getByRole('button', { name: /Saving/i })).toBeInTheDocument();
@@ -178,7 +174,7 @@ describe('CourseDetailView', () => {
       await waitFor(() => {
         expect(screen.getByRole('button', { name: 'Save Changes' })).toBeInTheDocument();
       });
-    }, 15000);
+    });
 
     it('does not call onSave when there are no changes', () => {
       const onSave = vi.fn().mockResolvedValue(undefined);
@@ -190,21 +186,20 @@ describe('CourseDetailView', () => {
     });
 
     it('resets hasChanges state after successful save', async () => {
-      const user = userEvent.setup();
       const onSave = vi.fn().mockResolvedValue(undefined);
       const course = createMockCourse();
 
       render(<CourseDetailView course={course} editMode={true} onSave={onSave} />);
 
       const courseNameInput = screen.getByDisplayValue('Test Golf Course');
-      await user.clear(courseNameInput);
-      await user.type(courseNameInput, 'New Name');
+      fireEvent.change(courseNameInput, { target: { value: 'New Name' } });
 
-      await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
 
       await waitFor(() => {
         expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
       });
+      expect(onSave).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -337,17 +332,15 @@ describe('CourseDetailView', () => {
 
   describe('onSave payload', () => {
     it('includes all expected fields in onSave payload', async () => {
-      const user = userEvent.setup();
       const onSave = vi.fn().mockResolvedValue(undefined);
       const course = createMockCourse();
 
       render(<CourseDetailView course={course} editMode={true} onSave={onSave} />);
 
       const courseNameInput = screen.getByDisplayValue('Test Golf Course');
-      await user.clear(courseNameInput);
-      await user.type(courseNameInput, 'My Course');
+      fireEvent.change(courseNameInput, { target: { value: 'My Course' } });
 
-      await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
 
       await waitFor(() => {
         expect(onSave).toHaveBeenCalledWith(

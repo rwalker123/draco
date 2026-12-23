@@ -21,6 +21,7 @@ interface UseScheduleFiltersProps {
   games: Game[];
   filterDate: Date;
   setFilterDate: (date: Date) => void;
+  period?: { startDate: Date; endDate: Date };
 }
 
 interface UseScheduleFiltersReturn {
@@ -45,12 +46,14 @@ interface UseScheduleFiltersReturn {
   navigate: (direction: NavigationDirection, type?: FilterType) => void;
 
   filteredGames: Game[];
+  calendarGames: Game[];
 }
 
 export const useScheduleFilters = ({
   games,
   filterDate,
   setFilterDate,
+  period,
 }: UseScheduleFiltersProps): UseScheduleFiltersReturn => {
   const [filterType, setFilterType] = useState<FilterType>('month');
   const [filterLeagueSeasonId, setFilterLeagueSeasonId] = useState<string>('');
@@ -61,7 +64,7 @@ export const useScheduleFilters = ({
   const [endDate, setEndDate] = useState<Date>(endOfWeek(new Date()));
   const [isNavigating, setIsNavigating] = useState(false);
 
-  const filteredGames = games.filter((game) => {
+  const calendarGames = games.filter((game) => {
     let leagueMatch = true;
     let teamMatch = true;
 
@@ -76,6 +79,13 @@ export const useScheduleFilters = ({
 
     return leagueMatch && teamMatch;
   });
+
+  const filteredGames = period
+    ? calendarGames.filter((game) => {
+        const gameTime = new Date(game.gameDate).getTime();
+        return gameTime >= period.startDate.getTime() && gameTime <= period.endDate.getTime();
+      })
+    : calendarGames;
 
   const navigate = (direction: NavigationDirection, type?: FilterType) => {
     if (isNavigating) return;
@@ -158,5 +168,6 @@ export const useScheduleFilters = ({
     navigate,
 
     filteredGames,
+    calendarGames,
   };
 };

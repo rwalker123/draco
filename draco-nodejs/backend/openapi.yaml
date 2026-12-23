@@ -24838,6 +24838,7 @@ components:
           nullable: true
         numberOfHoles:
           type: integer
+          nullable: true
         courseId:
           type: string
       required:

@@ -12,6 +12,7 @@ import type {
 } from '../types/sportAdapter';
 import {
   collectGamesForRange,
+  computeCalendarDateRange,
   computeDateRange,
   getMonthKeysForRange,
   getMonthRangeForKey,
@@ -202,7 +203,7 @@ export const useTeamScheduleData = ({
 
     const controller = new AbortController();
     const requestCache = gamesRequestCacheRef.current;
-    const { startDate: rangeStart, endDate: rangeEnd } = computeDateRange(
+    const { startDate: rangeStart, endDate: rangeEnd } = computeCalendarDateRange(
       filterType,
       filterDate,
       timeZone,
