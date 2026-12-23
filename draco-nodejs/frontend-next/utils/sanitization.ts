@@ -87,7 +87,6 @@ export const sanitizeRichContent = (text: string): string => {
   let sanitized = DOMPurify.sanitize(text, {
     USE_PROFILES: { html: true }, // Allow only safe HTML elements
     FORBID_TAGS: ['svg', 'math'], // Explicitly forbid SVG and MathML for security
-    ALLOWED_ATTR: ['class', 'href', 'target', 'rel', 'style'], // Allow safe attributes including filtered inline styles
     FORBID_ATTR: [], // Do not blanket-forbid style; we'll manually filter allowed properties
     KEEP_CONTENT: true, // Preserve text content when removing tags
     RETURN_DOM: false, // Return string, not DOM object
