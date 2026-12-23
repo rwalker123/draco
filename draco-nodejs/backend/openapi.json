@@ -32806,7 +32806,8 @@
             "nullable": true
           },
           "numberOfHoles": {
-            "type": "integer"
+            "type": "integer",
+            "nullable": true
           },
           "courseId": {
             "type": "string"

@@ -37,11 +37,21 @@ export interface GolfCourseApiLocation {
   longitude?: number;
 }
 
-export interface GolfCourseApiCourse {
-  id: number;
+interface GolfCourseApiCourseBase {
+  id: string;
   club_name: string;
   course_name: string;
   location?: GolfCourseApiLocation;
+}
+
+export interface GolfCourseApiCourseSummary extends GolfCourseApiCourseBase {
+  tees?: {
+    male?: number;
+    female?: number;
+  };
+}
+
+export interface GolfCourseApiCourse extends GolfCourseApiCourseBase {
   tees?: {
     male?: GolfCourseApiTee[];
     female?: GolfCourseApiTee[];
@@ -49,7 +59,7 @@ export interface GolfCourseApiCourse {
 }
 
 export interface GolfCourseApiSearchResponse {
-  courses: GolfCourseApiCourse[];
+  courses: GolfCourseApiCourseSummary[];
 }
 
 export interface GolfCourseApiDetailResponse {
