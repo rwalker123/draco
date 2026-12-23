@@ -75,6 +75,20 @@ export const ALLOWED_STYLE_PROPERTIES = new Set([
   'line-height',
 ]);
 
+const FORM_TAGS = [
+  'form',
+  'input',
+  'button',
+  'select',
+  'option',
+  'optgroup',
+  'datalist',
+  'textarea',
+  'fieldset',
+  'legend',
+  'label',
+];
+
 /**
  * Sanitizes rich content to allow safe HTML while removing dangerous elements
  * Used for templates and rich content where formatting should be preserved
@@ -86,7 +100,7 @@ export const sanitizeRichContent = (text: string): string => {
   // Use DOMPurify with HTML profile to allow safe formatting while removing XSS
   let sanitized = DOMPurify.sanitize(text, {
     USE_PROFILES: { html: true }, // Allow only safe HTML elements
-    FORBID_TAGS: ['svg', 'math'], // Explicitly forbid SVG and MathML for security
+    FORBID_TAGS: ['svg', 'math', ...FORM_TAGS],
     FORBID_ATTR: [], // Do not blanket-forbid style; we'll manually filter allowed properties
     KEEP_CONTENT: true, // Preserve text content when removing tags
     RETURN_DOM: false, // Return string, not DOM object

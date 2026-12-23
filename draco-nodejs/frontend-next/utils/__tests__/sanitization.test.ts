@@ -91,6 +91,30 @@ describe('sanitizeRichContent', () => {
     expect(result).toContain('color');
     expect(result).not.toContain('position');
   });
+
+  it('removes form controls but keeps their text and surrounding formatting', () => {
+    const result = sanitizeRichContent(
+      '<p>Welcome <strong>back</strong></p><form action="https://evil.test"><fieldset><legend>Sign in</legend><label>Password</label><input type="password" name="pw"><textarea>notes</textarea><select><option>one</option></select><button formaction="https://evil.test">Go</button></fieldset></form>',
+    );
+    const container = document.createElement('div');
+    container.innerHTML = result;
+
+    expect(
+      container.querySelector(
+        'form, input, button, select, option, textarea, fieldset, legend, label',
+      ),
+    ).toBeNull();
+    expect(result).not.toContain('evil.test');
+    expect(result).toContain('<p>Welcome <strong>back</strong></p>');
+    expect(container.textContent).toContain('Sign in');
+  });
+
+  it('keeps images, links and tables', () => {
+    const html =
+      '<p><img src="https://example.com/logo.png" alt="Logo"></p><p><a href="https://example.com">Site</a></p><table><tbody><tr><td>Cell</td></tr></tbody></table>';
+
+    expect(sanitizeRichContent(html)).toBe(html);
+  });
 });
 
 describe('sanitizeHandoutContent', () => {
