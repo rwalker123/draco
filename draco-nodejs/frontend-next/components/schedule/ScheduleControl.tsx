@@ -13,6 +13,7 @@ export interface ScheduleControlProps {
   accountId: string;
   currentTeamSeasonId?: string;
   filteredGames: Game[];
+  calendarGames?: Game[];
   leagues: League[];
   leagueTeams: TeamSeasonType[];
   loadingGames: boolean;
@@ -55,6 +56,7 @@ const ScheduleControl: React.FC<ScheduleControlProps> = ({
   accountId,
   currentTeamSeasonId,
   filteredGames,
+  calendarGames,
   leagues,
   leagueTeams,
   loadingGames,
@@ -92,6 +94,11 @@ const ScheduleControl: React.FC<ScheduleControlProps> = ({
   disableScrollToToday,
   children,
 }) => {
+  const visibleGames =
+    viewMode === 'calendar' && filterType === 'month'
+      ? (calendarGames ?? filteredGames)
+      : filteredGames;
+
   return (
     <>
       <Paper
@@ -170,7 +177,7 @@ const ScheduleControl: React.FC<ScheduleControlProps> = ({
         accountId={accountId}
         currentTeamSeasonId={currentTeamSeasonId}
         loadingGames={loadingGames}
-        filteredGames={filteredGames}
+        filteredGames={visibleGames}
         timeZone={timeZone}
         canEditSchedule={canEditSchedule}
         readOnly={readOnly}

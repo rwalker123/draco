@@ -190,10 +190,12 @@ const TeamSchedulePage: React.FC<TeamSchedulePageProps> = ({
     navigate,
     isNavigating,
     filteredGames,
+    calendarGames,
   } = useScheduleFilters({
     games,
     filterDate: filterDate ?? new Date(),
     setFilterDate: updateFilterDate,
+    period: { startDate, endDate },
   });
 
   const {
@@ -367,6 +369,7 @@ const TeamSchedulePage: React.FC<TeamSchedulePageProps> = ({
       }
       seasonName={null}
       filteredGames={filteredGames}
+      calendarGames={calendarGames}
       teams={[]}
       locations={locations}
       leagues={[]}

@@ -124,3 +124,15 @@ export const computeDateRange = (
 
   return { startDate: start, endDate: end };
 };
+
+export const computeCalendarDateRange = (
+  filterType: FilterType,
+  filterDate: Date,
+  timeZone?: string,
+): { startDate: Date; endDate: Date } => {
+  const period = computeDateRange(filterType, filterDate, timeZone);
+  if (filterType !== 'month') {
+    return period;
+  }
+  return { startDate: startOfWeek(period.startDate), endDate: endOfWeek(period.endDate) };
+};
