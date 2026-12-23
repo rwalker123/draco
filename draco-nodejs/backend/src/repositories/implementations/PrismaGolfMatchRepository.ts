@@ -187,6 +187,7 @@ export class PrismaGolfMatchRepository implements IGolfMatchRepository {
         teeid: data.teeid ?? null,
         matchstatus: data.matchstatus,
         matchtype: data.matchtype,
+        weeknumber: data.weeknumber ?? null,
         comment: data.comment,
       },
     });
