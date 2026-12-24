@@ -16,6 +16,7 @@ import type {
 } from '../types/sportAdapter';
 import {
   collectGamesForRange,
+  computeCalendarDateRange,
   computeDateRange,
   getMonthKeyFromDate,
   getMonthKeysForRange,
@@ -233,6 +234,12 @@ export const useScheduleData = ({
   };
 
   const loadGamesData = async () => {
+    const { startDate: rangeStart, endDate: rangeEnd } = computeCalendarDateRange(
+      filterType,
+      filterDate,
+      timeZone,
+    );
+
     try {
       setLoadingGames(true);
 
@@ -243,11 +250,11 @@ export const useScheduleData = ({
         seasonFetchPromiseRef,
       );
 
-      const monthKeys = getMonthKeysForRange(startDate, endDate);
+      const monthKeys = getMonthKeysForRange(rangeStart, rangeEnd);
 
       if (monthKeys.length === 0) {
         setGames([]);
-        lastRangeRef.current = { start: startDate.getTime(), end: endDate.getTime() };
+        lastRangeRef.current = { start: rangeStart.getTime(), end: rangeEnd.getTime() };
         return;
       }
 
@@ -285,9 +292,9 @@ export const useScheduleData = ({
 
       await Promise.all(fetchPromises);
 
-      const nextGames = collectGamesForRange(gamesCacheRef, startDate, endDate);
+      const nextGames = collectGamesForRange(gamesCacheRef, rangeStart, rangeEnd);
       setGames(nextGames);
-      lastRangeRef.current = { start: startDate.getTime(), end: endDate.getTime() };
+      lastRangeRef.current = { start: rangeStart.getTime(), end: rangeEnd.getTime() };
     } catch (err) {
       console.error('Failed to load games:', err);
       onErrorRef.current?.('Unable to load games. Please refresh the page.');
@@ -445,7 +452,8 @@ export const useScheduleData = ({
     }
 
     const controller = new AbortController();
-    const { startDate: rangeStart, endDate: rangeEnd } = computeDateRange(
+    const requestCache = gamesRequestCacheRef.current;
+    const { startDate: rangeStart, endDate: rangeEnd } = computeCalendarDateRange(
       filterType,
       filterDate,
       timeZone,
@@ -496,9 +504,13 @@ export const useScheduleData = ({
             })();
 
             gamesRequestCacheRef.current.set(monthKey, requestPromise);
-            requestPromise.finally(() => {
-              gamesRequestCacheRef.current.delete(monthKey);
-            });
+            void requestPromise
+              .finally(() => {
+                if (requestCache.get(monthKey) === requestPromise) {
+                  requestCache.delete(monthKey);
+                }
+              })
+              .catch(() => {});
           }
 
           return requestPromise;
@@ -526,6 +538,7 @@ export const useScheduleData = ({
 
     return () => {
       controller.abort();
+      requestCache.clear();
     };
   }, [authLoading, accountId, apiClient, adapter, filterType, filterDate, timeZone, mode]);
 

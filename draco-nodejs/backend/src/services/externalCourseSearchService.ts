@@ -5,6 +5,7 @@ import type {
   GolfCourseApiSearchResponse,
   GolfCourseApiDetailResponse,
   GolfCourseApiCourse,
+  GolfCourseApiCourseSummary,
   GolfCourseApiTee,
 } from '../types/golfCourseApiTypes.js';
 import type {
@@ -90,16 +91,14 @@ export class ExternalCourseSearchService {
     }
   }
 
-  private mapToSearchResult(course: GolfCourseApiCourse): ExternalCourseSearchResultType {
-    const numberOfHoles = this.detectNumberOfHoles(course);
-
+  private mapToSearchResult(course: GolfCourseApiCourseSummary): ExternalCourseSearchResultType {
     return {
-      externalId: String(course.id),
+      externalId: course.id,
       name: course.course_name || course.club_name,
       city: course.location?.city ?? null,
       state: course.location?.state ?? null,
       country: course.location?.country ?? null,
-      numberOfHoles,
+      numberOfHoles: null,
     };
   }
 
@@ -117,7 +116,7 @@ export class ExternalCourseSearchService {
     const womansHandicap = this.extractHandicapFromTees(femaleTees, numberOfHoles) || mensHandicap;
 
     return {
-      externalId: String(course.id),
+      externalId: course.id,
       name: course.course_name || course.club_name,
       city: course.location?.city ?? null,
       state: course.location?.state ?? null,

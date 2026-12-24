@@ -21,6 +21,7 @@ export interface ScheduleLayoutProps {
   breadcrumbs?: React.ReactNode;
   seasonName: string | null;
   filteredGames: Game[];
+  calendarGames?: Game[];
   teams: TeamSeasonType[];
   locations: ScheduleLocation[];
   leagues: League[];
@@ -73,6 +74,7 @@ const ScheduleLayout: React.FC<ScheduleLayoutProps> = ({
   breadcrumbs,
   seasonName,
   filteredGames,
+  calendarGames,
   leagues,
   leagueTeams,
   loadingGames,
@@ -153,6 +155,7 @@ const ScheduleLayout: React.FC<ScheduleLayoutProps> = ({
             accountId={accountId}
             currentTeamSeasonId={currentTeamSeasonId}
             filteredGames={filteredGames}
+            calendarGames={calendarGames}
             leagues={leagues}
             leagueTeams={leagueTeams}
             loadingGames={loadingGames}

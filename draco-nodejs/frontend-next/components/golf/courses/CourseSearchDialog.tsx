@@ -29,6 +29,7 @@ import {
 } from '@mui/icons-material';
 import type { GolfLeagueCourseType, GolfCourseWithTeesType } from '@draco/shared-schemas';
 import { useExternalCourseSearch } from '../../../hooks/useExternalCourseSearch';
+import { formatCourseSearchSummary } from '../../../utils/golfCourseFormatters';
 
 interface CourseSearchResult {
   externalId: string;
@@ -36,7 +37,7 @@ interface CourseSearchResult {
   city: string | null;
   state: string | null;
   country: string | null;
-  numberOfHoles: number;
+  numberOfHoles: number | null;
   isCustom: boolean;
   courseId?: string;
 }
@@ -260,10 +261,7 @@ export const CourseSearchDialog: React.FC<CourseSearchDialogProps> = ({
                       }
                       secondary={
                         <Typography variant="body2" color="text.secondary">
-                          {[course.city, course.state, course.country].filter(Boolean).join(', ') ||
-                            'Location not available'}
-                          {' · '}
-                          {course.numberOfHoles} holes
+                          {formatCourseSearchSummary(course)}
                         </Typography>
                       }
                     />
