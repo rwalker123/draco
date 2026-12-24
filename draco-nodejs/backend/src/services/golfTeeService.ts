@@ -121,28 +121,28 @@ export class GolfTeeService {
       updateData.womanslope = teeData.womansSlope;
     }
     if (teeData.mensRatingFront9 !== undefined) {
-      updateData.mensratingfront9 = teeData.mensRatingFront9;
+      updateData.mensratingfront9 = teeData.mensRatingFront9 ?? 0;
     }
     if (teeData.mensSlopeFront9 !== undefined) {
-      updateData.menslopefront9 = teeData.mensSlopeFront9;
+      updateData.menslopefront9 = teeData.mensSlopeFront9 ?? 0;
     }
     if (teeData.womansRatingFront9 !== undefined) {
-      updateData.womansratingfront9 = teeData.womansRatingFront9;
+      updateData.womansratingfront9 = teeData.womansRatingFront9 ?? 0;
     }
     if (teeData.womansSlopeFront9 !== undefined) {
-      updateData.womanslopefront9 = teeData.womansSlopeFront9;
+      updateData.womanslopefront9 = teeData.womansSlopeFront9 ?? 0;
     }
     if (teeData.mensRatingBack9 !== undefined) {
-      updateData.mensratingback9 = teeData.mensRatingBack9;
+      updateData.mensratingback9 = teeData.mensRatingBack9 ?? 0;
     }
     if (teeData.mensSlopeBack9 !== undefined) {
-      updateData.menslopeback9 = teeData.mensSlopeBack9;
+      updateData.menslopeback9 = teeData.mensSlopeBack9 ?? 0;
     }
     if (teeData.womansRatingBack9 !== undefined) {
-      updateData.womansratingback9 = teeData.womansRatingBack9;
+      updateData.womansratingback9 = teeData.womansRatingBack9 ?? 0;
     }
     if (teeData.womansSlopeBack9 !== undefined) {
-      updateData.womanslopeback9 = teeData.womansSlopeBack9;
+      updateData.womanslopeback9 = teeData.womansSlopeBack9 ?? 0;
     }
     if (teeData.distances !== undefined) {
       Object.assign(updateData, this.buildPrismaDistanceData(teeData.distances));

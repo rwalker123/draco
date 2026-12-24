@@ -27175,8 +27175,8 @@
                 },
                 "mensRatingFront9": {
                   "type": "number",
-                  "minimum": 55,
-                  "maximum": 80
+                  "minimum": 25,
+                  "maximum": 45
                 },
                 "mensSlopeFront9": {
                   "type": "integer",
@@ -27185,8 +27185,8 @@
                 },
                 "womansRatingFront9": {
                   "type": "number",
-                  "minimum": 55,
-                  "maximum": 80
+                  "minimum": 25,
+                  "maximum": 45
                 },
                 "womansSlopeFront9": {
                   "type": "integer",
@@ -27195,8 +27195,8 @@
                 },
                 "mensRatingBack9": {
                   "type": "number",
-                  "minimum": 55,
-                  "maximum": 80
+                  "minimum": 25,
+                  "maximum": 45
                 },
                 "mensSlopeBack9": {
                   "type": "integer",
@@ -27205,8 +27205,8 @@
                 },
                 "womansRatingBack9": {
                   "type": "number",
-                  "minimum": 55,
-                  "maximum": 80
+                  "minimum": 25,
+                  "maximum": 45
                 },
                 "womansSlopeBack9": {
                   "type": "integer",
@@ -27297,8 +27297,8 @@
           },
           "mensRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeFront9": {
             "type": "integer",
@@ -27307,8 +27307,8 @@
           },
           "womansRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeFront9": {
             "type": "integer",
@@ -27317,8 +27317,8 @@
           },
           "mensRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeBack9": {
             "type": "integer",
@@ -27327,8 +27327,8 @@
           },
           "womansRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeBack9": {
             "type": "integer",
@@ -27709,8 +27709,8 @@
           },
           "mensRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeFront9": {
             "type": "integer",
@@ -27719,8 +27719,8 @@
           },
           "womansRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeFront9": {
             "type": "integer",
@@ -27729,8 +27729,8 @@
           },
           "mensRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeBack9": {
             "type": "integer",
@@ -27739,8 +27739,8 @@
           },
           "womansRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeBack9": {
             "type": "integer",
@@ -27805,47 +27805,55 @@
           },
           "mensRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "nullable": true,
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeFront9": {
             "type": "integer",
+            "nullable": true,
             "minimum": 55,
             "maximum": 155
           },
           "womansRatingFront9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "nullable": true,
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeFront9": {
             "type": "integer",
+            "nullable": true,
             "minimum": 55,
             "maximum": 155
           },
           "mensRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "nullable": true,
+            "minimum": 25,
+            "maximum": 45
           },
           "mensSlopeBack9": {
             "type": "integer",
+            "nullable": true,
             "minimum": 55,
             "maximum": 155
           },
           "womansRatingBack9": {
             "type": "number",
-            "minimum": 55,
-            "maximum": 80
+            "nullable": true,
+            "minimum": 25,
+            "maximum": 45
           },
           "womansSlopeBack9": {
             "type": "integer",
+            "nullable": true,
             "minimum": 55,
             "maximum": 155
           }
         },
         "title": "UpdateGolfCourseTee",
-        "description": "Data for updating an existing tee"
+        "description": "Data for updating an existing tee. Send null for a 9-hole rating or slope to clear it."
       },
       "AddLeagueCourse": {
         "type": "object",
@@ -29583,8 +29591,8 @@
                     },
                     "mensRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeFront9": {
                       "type": "integer",
@@ -29593,8 +29601,8 @@
                     },
                     "womansRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeFront9": {
                       "type": "integer",
@@ -29603,8 +29611,8 @@
                     },
                     "mensRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeBack9": {
                       "type": "integer",
@@ -29613,8 +29621,8 @@
                     },
                     "womansRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeBack9": {
                       "type": "integer",
@@ -29875,8 +29883,8 @@
                     },
                     "mensRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeFront9": {
                       "type": "integer",
@@ -29885,8 +29893,8 @@
                     },
                     "womansRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeFront9": {
                       "type": "integer",
@@ -29895,8 +29903,8 @@
                     },
                     "mensRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeBack9": {
                       "type": "integer",
@@ -29905,8 +29913,8 @@
                     },
                     "womansRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeBack9": {
                       "type": "integer",
@@ -30399,8 +30407,8 @@
               },
               "mensRatingFront9": {
                 "type": "number",
-                "minimum": 55,
-                "maximum": 80
+                "minimum": 25,
+                "maximum": 45
               },
               "mensSlopeFront9": {
                 "type": "integer",
@@ -30409,8 +30417,8 @@
               },
               "womansRatingFront9": {
                 "type": "number",
-                "minimum": 55,
-                "maximum": 80
+                "minimum": 25,
+                "maximum": 45
               },
               "womansSlopeFront9": {
                 "type": "integer",
@@ -30419,8 +30427,8 @@
               },
               "mensRatingBack9": {
                 "type": "number",
-                "minimum": 55,
-                "maximum": 80
+                "minimum": 25,
+                "maximum": 45
               },
               "mensSlopeBack9": {
                 "type": "integer",
@@ -30429,8 +30437,8 @@
               },
               "womansRatingBack9": {
                 "type": "number",
-                "minimum": 55,
-                "maximum": 80
+                "minimum": 25,
+                "maximum": 45
               },
               "womansSlopeBack9": {
                 "type": "integer",
@@ -33346,8 +33354,8 @@
                     },
                     "mensRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeFront9": {
                       "type": "integer",
@@ -33356,8 +33364,8 @@
                     },
                     "womansRatingFront9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeFront9": {
                       "type": "integer",
@@ -33366,8 +33374,8 @@
                     },
                     "mensRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "mensSlopeBack9": {
                       "type": "integer",
@@ -33376,8 +33384,8 @@
                     },
                     "womansRatingBack9": {
                       "type": "number",
-                      "minimum": 55,
-                      "maximum": 80
+                      "minimum": 25,
+                      "maximum": 45
                     },
                     "womansSlopeBack9": {
                       "type": "integer",

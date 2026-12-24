@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { UpdateGolfCourseTeeSchema } from '@draco/shared-schemas';
 import { GolfTeeService } from '../golfTeeService.js';
 import { type IGolfTeeRepository, type IGolfCourseRepository } from '../../repositories/index.js';
 import { NotFoundError, ValidationError } from '../../utils/customErrors.js';
@@ -295,6 +296,25 @@ describe('GolfTeeService', () => {
       await expect(service.updateTee(1n, { teeColor: 'White' })).rejects.toBeInstanceOf(
         ValidationError,
       );
+    });
+  });
+
+  describe('9-hole ratings', () => {
+    it('clears values sent as null and leaves omitted values unchanged', async () => {
+      await service.updateTee(1n, { mensRatingFront9: 36.1, mensSlopeFront9: 120 });
+
+      const updated = await service.updateTee(
+        1n,
+        UpdateGolfCourseTeeSchema.parse({ mensRatingFront9: null }),
+      );
+
+      expect(updated.mensRatingFront9).toBe(0);
+      expect(updated.mensSlopeFront9).toBe(120);
+    });
+
+    it('accepts 9-hole ratings and rejects 18-hole ratings in 9-hole fields', () => {
+      expect(UpdateGolfCourseTeeSchema.safeParse({ womansRatingBack9: 37.2 }).success).toBe(true);
+      expect(UpdateGolfCourseTeeSchema.safeParse({ womansRatingBack9: 72 }).success).toBe(false);
     });
   });
 
