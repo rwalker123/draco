@@ -8,6 +8,7 @@ const parValueSchema = z.number().int().min(3).max(6);
 const handicapValueSchema = z.number().int().min(1).max(18);
 const distanceValueSchema = z.number().int().min(0).max(700);
 const ratingSchema = z.number().min(55).max(80);
+const nineHoleRatingSchema = z.number().min(25).max(45);
 const slopeSchema = z.number().int().min(55).max(155);
 
 export const GolfCourseAddressSchema = z.object({
@@ -30,13 +31,13 @@ export const GolfCourseTeeRatingsSchema = z.object({
   mensSlope: slopeSchema,
   womansRating: ratingSchema,
   womansSlope: slopeSchema,
-  mensRatingFront9: ratingSchema.optional(),
+  mensRatingFront9: nineHoleRatingSchema.optional(),
   mensSlopeFront9: slopeSchema.optional(),
-  womansRatingFront9: ratingSchema.optional(),
+  womansRatingFront9: nineHoleRatingSchema.optional(),
   womansSlopeFront9: slopeSchema.optional(),
-  mensRatingBack9: ratingSchema.optional(),
+  mensRatingBack9: nineHoleRatingSchema.optional(),
   mensSlopeBack9: slopeSchema.optional(),
-  womansRatingBack9: ratingSchema.optional(),
+  womansRatingBack9: nineHoleRatingSchema.optional(),
   womansSlopeBack9: slopeSchema.optional(),
 });
 
@@ -110,10 +111,22 @@ export const CreateGolfCourseTeeSchema = GolfCourseTeeSchema.omit({
   description: 'Data required to create a new tee for a course',
 });
 
-export const UpdateGolfCourseTeeSchema = CreateGolfCourseTeeSchema.partial().openapi({
-  title: 'UpdateGolfCourseTee',
-  description: 'Data for updating an existing tee',
-});
+export const UpdateGolfCourseTeeSchema = CreateGolfCourseTeeSchema.partial()
+  .extend({
+    mensRatingFront9: nineHoleRatingSchema.nullable().optional(),
+    mensSlopeFront9: slopeSchema.nullable().optional(),
+    womansRatingFront9: nineHoleRatingSchema.nullable().optional(),
+    womansSlopeFront9: slopeSchema.nullable().optional(),
+    mensRatingBack9: nineHoleRatingSchema.nullable().optional(),
+    mensSlopeBack9: slopeSchema.nullable().optional(),
+    womansRatingBack9: nineHoleRatingSchema.nullable().optional(),
+    womansSlopeBack9: slopeSchema.nullable().optional(),
+  })
+  .openapi({
+    title: 'UpdateGolfCourseTee',
+    description:
+      'Data for updating an existing tee. Send null for a 9-hole rating or slope to clear it.',
+  });
 
 export const AddLeagueCourseSchema = z
   .object({

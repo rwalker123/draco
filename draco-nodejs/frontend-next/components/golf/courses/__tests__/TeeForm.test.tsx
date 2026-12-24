@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { GolfCourseTeeType } from '@draco/shared-schemas';
 import TeeForm from '../TeeForm';
@@ -127,6 +127,88 @@ describe('TeeForm', () => {
         expect(screen.getByText(/tee name is required/i)).toBeInTheDocument();
       });
       expect(onSubmit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('optional 9-hole ratings', () => {
+    const nineHoleFields = [
+      'mensRatingFront9',
+      'mensSlopeFront9',
+      'womansRatingFront9',
+      'womansSlopeFront9',
+      'mensRatingBack9',
+      'mensSlopeBack9',
+      'womansRatingBack9',
+      'womansSlopeBack9',
+    ] as const;
+
+    it('creates a tee when all 9-hole fields are blank', async () => {
+      const onSubmit = vi.fn().mockResolvedValue(undefined);
+      render(<TeeForm {...defaultProps} onSubmit={onSubmit} />);
+
+      fireEvent.change(screen.getByLabelText(/tee name/i), { target: { value: 'Middle' } });
+      fireEvent.click(screen.getByRole('button', { name: /add tee/i }));
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+      const submitted = onSubmit.mock.calls[0][0];
+      expect(submitted).toMatchObject({ teeName: 'Middle', mensRating: 72, mensSlope: 113 });
+      nineHoleFields.forEach((field) => expect(submitted[field]).toBeUndefined());
+    });
+
+    it('saves an existing tee whose unset 9-hole values are stored as zero', async () => {
+      const onSubmit = vi.fn().mockResolvedValue(undefined);
+      const unsetRatings = Object.fromEntries(nineHoleFields.map((field) => [field, 0]));
+      render(<TeeForm {...defaultProps} onSubmit={onSubmit} tee={createMockTee(unsetRatings)} />);
+
+      expect(screen.getByLabelText("Men's Rating (F9)")).toHaveValue(null);
+      fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+      nineHoleFields.forEach((field) => expect(onSubmit.mock.calls[0][0][field]).toBeNull());
+    });
+
+    it('sends null for a cleared value and keeps the others when editing', async () => {
+      const onSubmit = vi.fn().mockResolvedValue(undefined);
+      render(<TeeForm {...defaultProps} onSubmit={onSubmit} tee={createMockTee()} />);
+
+      fireEvent.change(screen.getByLabelText("Men's Rating (F9)"), { target: { value: '' } });
+      fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+      expect(onSubmit.mock.calls[0][0]).toMatchObject({
+        mensRatingFront9: null,
+        mensSlopeFront9: 128,
+        womansRatingBack9: 37.5,
+      });
+    });
+
+    it('rejects an 18-hole rating in a 9-hole field', async () => {
+      const onSubmit = vi.fn();
+      render(<TeeForm {...defaultProps} onSubmit={onSubmit} tee={createMockTee()} />);
+      const rating = screen.getByLabelText("Men's Rating (F9)");
+
+      fireEvent.change(rating, { target: { value: '72' } });
+      fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+
+      await waitFor(() => expect(rating).toHaveAttribute('aria-invalid', 'true'));
+      expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it('still validates and submits entered 9-hole values', async () => {
+      const onSubmit = vi.fn().mockResolvedValue(undefined);
+      render(<TeeForm {...defaultProps} onSubmit={onSubmit} />);
+      const slope = screen.getByLabelText("Men's Slope (F9)");
+
+      fireEvent.change(screen.getByLabelText(/tee name/i), { target: { value: 'Middle' } });
+      fireEvent.change(slope, { target: { value: '20' } });
+      fireEvent.click(screen.getByRole('button', { name: /add tee/i }));
+      await waitFor(() => expect(slope).toHaveAttribute('aria-invalid', 'true'));
+      expect(onSubmit).not.toHaveBeenCalled();
+
+      fireEvent.change(slope, { target: { value: '120' } });
+      fireEvent.click(screen.getByRole('button', { name: /add tee/i }));
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+      expect(onSubmit.mock.calls[0][0].mensSlopeFront9).toBe(120);
     });
   });
 

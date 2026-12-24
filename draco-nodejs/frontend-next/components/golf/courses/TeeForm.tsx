@@ -34,7 +34,15 @@ import type {
 
 const distanceValueSchema = z.coerce.number().int().min(0).max(700);
 const ratingSchema = z.coerce.number().min(55).max(80);
+const nineHoleRatingSchema = z.coerce.number().min(25).max(45);
 const slopeSchema = z.coerce.number().int().min(55).max(155);
+
+const blankToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value);
+const optionalNineHoleRatingSchema = z.preprocess(
+  blankToUndefined,
+  nineHoleRatingSchema.optional(),
+);
+const optionalNineHoleSlopeSchema = z.preprocess(blankToUndefined, slopeSchema.optional());
 
 const TeeFormSchema = z.object({
   teeName: z.string().trim().min(1, 'Tee name is required').max(20),
@@ -44,14 +52,14 @@ const TeeFormSchema = z.object({
   mensSlope: slopeSchema,
   womansRating: ratingSchema,
   womansSlope: slopeSchema,
-  mensRatingFront9: ratingSchema.optional(),
-  mensSlopeFront9: slopeSchema.optional(),
-  womansRatingFront9: ratingSchema.optional(),
-  womansSlopeFront9: slopeSchema.optional(),
-  mensRatingBack9: ratingSchema.optional(),
-  mensSlopeBack9: slopeSchema.optional(),
-  womansRatingBack9: ratingSchema.optional(),
-  womansSlopeBack9: slopeSchema.optional(),
+  mensRatingFront9: optionalNineHoleRatingSchema,
+  mensSlopeFront9: optionalNineHoleSlopeSchema,
+  womansRatingFront9: optionalNineHoleRatingSchema,
+  womansSlopeFront9: optionalNineHoleSlopeSchema,
+  mensRatingBack9: optionalNineHoleRatingSchema,
+  mensSlopeBack9: optionalNineHoleSlopeSchema,
+  womansRatingBack9: optionalNineHoleRatingSchema,
+  womansSlopeBack9: optionalNineHoleSlopeSchema,
   distances: z.array(distanceValueSchema).length(18),
 });
 
@@ -91,14 +99,14 @@ const buildDefaultValues = (tee?: GolfCourseTeeType | null): TeeFormValues => {
       mensSlope: tee.mensSlope,
       womansRating: tee.womansRating,
       womansSlope: tee.womansSlope,
-      mensRatingFront9: tee.mensRatingFront9,
-      mensSlopeFront9: tee.mensSlopeFront9,
-      womansRatingFront9: tee.womansRatingFront9,
-      womansSlopeFront9: tee.womansSlopeFront9,
-      mensRatingBack9: tee.mensRatingBack9,
-      mensSlopeBack9: tee.mensSlopeBack9,
-      womansRatingBack9: tee.womansRatingBack9,
-      womansSlopeBack9: tee.womansSlopeBack9,
+      mensRatingFront9: tee.mensRatingFront9 || undefined,
+      mensSlopeFront9: tee.mensSlopeFront9 || undefined,
+      womansRatingFront9: tee.womansRatingFront9 || undefined,
+      womansSlopeFront9: tee.womansSlopeFront9 || undefined,
+      mensRatingBack9: tee.mensRatingBack9 || undefined,
+      mensSlopeBack9: tee.mensSlopeBack9 || undefined,
+      womansRatingBack9: tee.womansRatingBack9 || undefined,
+      womansSlopeBack9: tee.womansSlopeBack9 || undefined,
       distances: tee.distances,
     };
   }
@@ -114,6 +122,18 @@ const buildDefaultValues = (tee?: GolfCourseTeeType | null): TeeFormValues => {
     distances: [...DEFAULT_DISTANCES],
   };
 };
+
+const buildUpdatePayload = (values: TeeFormValues): UpdateGolfCourseTeeType => ({
+  ...values,
+  mensRatingFront9: values.mensRatingFront9 ?? null,
+  mensSlopeFront9: values.mensSlopeFront9 ?? null,
+  womansRatingFront9: values.womansRatingFront9 ?? null,
+  womansSlopeFront9: values.womansSlopeFront9 ?? null,
+  mensRatingBack9: values.mensRatingBack9 ?? null,
+  mensSlopeBack9: values.mensSlopeBack9 ?? null,
+  womansRatingBack9: values.womansRatingBack9 ?? null,
+  womansSlopeBack9: values.womansSlopeBack9 ?? null,
+});
 
 const TeeForm: React.FC<TeeFormProps> = ({
   tee,
@@ -154,7 +174,7 @@ const TeeForm: React.FC<TeeFormProps> = ({
   const onFormSubmit = handleSubmit(async (data) => {
     setSubmitError(null);
     try {
-      await onSubmit(data);
+      await onSubmit(isEditMode ? buildUpdatePayload(data) : data);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to save tee';
       setSubmitError(message);
@@ -389,7 +409,7 @@ const TeeForm: React.FC<TeeFormProps> = ({
                 label="Men's Rating (F9)"
                 type="number"
                 fullWidth
-                inputProps={{ step: 0.1, min: 55, max: 80 }}
+                inputProps={{ step: 0.1, min: 25, max: 45 }}
                 {...register('mensRatingFront9')}
                 error={Boolean(errors.mensRatingFront9)}
                 helperText={errors.mensRatingFront9?.message}
@@ -413,7 +433,7 @@ const TeeForm: React.FC<TeeFormProps> = ({
                 label="Women's Rating (F9)"
                 type="number"
                 fullWidth
-                inputProps={{ step: 0.1, min: 55, max: 80 }}
+                inputProps={{ step: 0.1, min: 25, max: 45 }}
                 {...register('womansRatingFront9')}
                 error={Boolean(errors.womansRatingFront9)}
                 helperText={errors.womansRatingFront9?.message}
@@ -442,7 +462,7 @@ const TeeForm: React.FC<TeeFormProps> = ({
                 label="Men's Rating (B9)"
                 type="number"
                 fullWidth
-                inputProps={{ step: 0.1, min: 55, max: 80 }}
+                inputProps={{ step: 0.1, min: 25, max: 45 }}
                 {...register('mensRatingBack9')}
                 error={Boolean(errors.mensRatingBack9)}
                 helperText={errors.mensRatingBack9?.message}
@@ -466,7 +486,7 @@ const TeeForm: React.FC<TeeFormProps> = ({
                 label="Women's Rating (B9)"
                 type="number"
                 fullWidth
-                inputProps={{ step: 0.1, min: 55, max: 80 }}
+                inputProps={{ step: 0.1, min: 25, max: 45 }}
                 {...register('womansRatingBack9')}
                 error={Boolean(errors.womansRatingBack9)}
                 helperText={errors.womansRatingBack9?.message}
